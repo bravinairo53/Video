@@ -3,66 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibra - Music by Bravin</title>
+<title>Vibra After Dark - 18+</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#000;color:#fff;padding-bottom:200px}
 .top{background:#000;padding:14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
-.logo-img{width:44px;height:44px;border-radius:50%;border:2px solid #1db954;object-fit:cover}
-.logo{font-size:24px;font-weight:900}.logo span{color:#1db954}
+.logo-img{width:44px;height:44px;border-radius:50%;border:2px solid #ff2d55;object-fit:cover}
+.logo{font-size:22px;font-weight:900}.logo span{color:#ff2d55}
 .search{flex:1;background:#242424;border:none;padding:12px 16px;border-radius:30px;color:#fff}
 .prem{background:#fff;color:#000;border:none;padding:9px 14px;border-radius:20px;font-weight:900;font-size:13px}
-.hero{margin:16px;background:linear-gradient(135deg,#1db954,#191414);padding:20px;border-radius:14px}
-.hero h1{font-size:30px;line-height:1;margin:8px 0}.hero button{background:#1db954;border:none;padding:11px 20px;border-radius:20px;font-weight:900;margin-top:10px}
+.hero{margin:16px;background:linear-gradient(135deg,#ff2d55,#191414);padding:20px;border-radius:14px}
+.hero h1{font-size:30px;line-height:1;margin:8px 0}.hero button{background:#ff2d55;border:none;padding:11px 20px;border-radius:20px;font-weight:900;margin-top:10px;color:#fff}
 h3{margin:20px 16px 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
 .card{background:#181818;border-radius:12px;padding:10px}
-.card .thumb{width:100%;aspect-ratio:1/1;background:#242424;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.card .thumb{width:100%;aspect-ratio:16/9;background:#242424;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px}
 .card b{display:block;margin-top:8px;font-size:14px}.card p{font-size:12px;color:#a7a7a7}
-.card button{width:100%;margin-top:8px;background:#1db954;border:none;padding:8px;border-radius:20px;font-weight:900}
-.player{position:fixed;bottom:0;left:0;right:0;background:#181818;padding:12px;border-top:1px solid #333;z-index:20}
-.player audio{width:100%;margin-top:6px}
-.prem-box{display:none;margin:16px;background:#181818;border:2px solid #1db954;border-radius:14px;padding:16px}
-.prem-box input{width:100%;padding:12px;border-radius:20px;border:none;margin-top:10px}
-.prem-box button{width:100%;background:#1db954;border:none;padding:12px;border-radius:20px;font-weight:900;margin-top:10px}
-.admin{margin:16px;background:#181818;border:2px solid gold;border-radius:14px;padding:16px}
-.admin button{width:100%;padding:12px;border-radius:20px;border:none;font-weight:900;margin-top:8px}
-.vee-btn{position:fixed;bottom:170px;right:14px;width:60px;height:60px;border-radius:50%;background:#1db954;border:3px solid gold;font-size:26px;z-index:30}
-.vee-box{display:none;position:fixed;bottom:240px;left:12px;right:12px;background:#181818;border:2px solid #1db954;border-radius:18px;padding:14px;z-index:31}
-.chat{max-height:150px;overflow-y:auto;margin:10px 0}.msg{padding:10px;border-radius:12px;margin:6px 0;max-width:88%}.veeMsg{background:#fff;color:#000}.userMsg{background:#1db954;margin-left:auto;text-align:right}
-.vee-in{display:flex;gap:6px}.vee-in input{flex:1;padding:11px;border-radius:20px;border:none;background:#242424;color:#fff}.vee-in button{background:#1db954;border:none;padding:11px 16px;border-radius:20px;font-weight:900}
-</style>
-</head>
-<body>
-<div class="top"><img src="IMG-20261220-WA8484.jpg" class="logo-img"><div class="logo">VIBRA<span>.</span></div><input class="search" id="search" placeholder="Search songs..."><button class="prem" onclick="showPrem()">Premium</button></div>
-<div class="hero"><p>New • Made by Bravin</p><h1>Vibra<br>Music</h1><p>Afrobeat • Gengetone • Amapiano</p><button onclick="showPrem()">▶ Get Premium</button></div>
-<div id="premBox" class="prem-box"><h3>👑 VIBRA PREMIUM</h3><p>Daily KES 30 • Weekly KES 100 • Monthly KES 300</p><input id="mpesa" placeholder="M-Pesa Code e.g. QK123..."><button onclick="paid()">I HAVE PAID</button></div>
-<h3>Trending Now</h3>
-<div class="grid" id="grid"></div>
-<div class="admin"><b>👑 Admin - Bravin Only</b><p style="color:#a7a7a7;font-size:13px">Upload + Approve + Earnings</p><button style="background:#00c853;color:#fff" onclick="login()">👆 LOGIN WITH FINGERPRINT</button><p id="adminStatus" style="font-size:13px;color:#a7a7a7;margin-top:8px">Not logged in</p><p style="font-size:13px;margin-top:8px">Earnings: KES <span id="earn">0</span> • Pays: <span id="pays">0</span></p></div>
-<button class="vee-btn" onclick="toggleVee()">💜</button>
-<div class="vee-box" id="veeBox"><b>Vee 💜</b> <span style="color:#a7a7a7;font-size:12px">Vibra Assistant</span> <button onclick="toggleVee()" style="float:right;background:#242424;color:#fff;border:none;padding:6px 10px;border-radius:20px">X</button><div class="chat" id="chat"><div class="msg veeMsg"><b>Vee:</b> Hi Boss, welcome to Vibra! What song do you want?</div></div><div class="vee-in"><input id="userInput" placeholder="Talk to Vee..."><button onclick="talk()">Send</button></div></div>
-<div class="player"><b id="pTitle">No song playing</b><p id="pArtist" style="color:#a7a7a7;font-size:13px">Vibra</p><audio id="audio" controls></audio></div>
-<script>
-let songs=[
-{title:"Vibra Anthem",artist:"Bravin LA",emoji:"🔥",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
-{title:"Eldoret Nights",artist:"Bravin LA",emoji:"🌙",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
-{title:"Gengetone Vibe",artist:"Bravin LA",emoji:"🎵",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"},
-{title:"Amapiano Love",artist:"Bravin LA",emoji:"💜",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"}
-];
-let earned=0,pays=0,isAdmin=false;
-function render(list){let g=document.getElementById('grid');g.innerHTML='';list.forEach(s=>{g.innerHTML+=`<div class="card"><div class="thumb">${s.emoji}</div><b>${s.title}</b><p>${s.artist}</p><button onclick='playSong(${JSON.stringify(s).replace(/'/g,"")})'>▶ Play</button></div>`})}
-function playSong(s){document.getElementById('pTitle').innerText=s.title;document.getElementById('pArtist').innerText=s.artist;let a=document.getElementById('audio');a.src=s.src;a.play()}
-function showPrem(){let b=document.getElementById('premBox');b.style.display=b.style.display==='none'?'block':'none'}
-function toggleVee(){let v=document.getElementById('veeBox');v.style.display=v.style.display==='block'?'none':'block'}
-function login(){if(confirm("Use fingerprint to login as Boss Bravin?")){isAdmin=true;document.getElementById('adminStatus').innerText="✅ Logged in as Boss Bravin";toggleVee();addVee("Boss 👑 Welcome back. Send me song link + cover and I will add it.")}}
-function paid(){let c=document.getElementById('mpesa').value;if(c.length<5){toggleVee();addVee("Code short, check M-Pesa SMS");return}toggleVee();addVee("Checking...");setTimeout(()=>{pays++;earned+=30;document.getElementById('earn').innerText=earned;document.getElementById('pays').innerText=pays;addVee("Sawa! Premium unlocked! Total KES "+earned)},1200)}
-function addVee(t){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg veeMsg';d.innerHTML='<b>Vee:</b> '+t;c.appendChild(d)}
-function addUser(t){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg userMsg';d.innerText=t;c.appendChild(d)}
-function talk(){let i=document.getElementById('userInput');let txt=i.value.trim();if(!txt)return;addUser(txt);i.value='';setTimeout(()=>{addVee("Nice! I will find that song for you Boss.")},400)}
-document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();render(songs.filter(s=>s.title.toLowerCase().includes(q)||s.artist.toLowerCase().includes(q)))});
-document.getElementById('userInput').addEventListener('keypress',e=>{if(e.key==='Enter')talk()});
-render(songs);
-</script>
-</body>
-</html>
+.card button{width:100%;margin-top:8px;background:#ff2d55;border:none;padding:8px;border-radius:20px;font-weight:900;color:#fff}
+.player{position:fixed;bottom:0;left:0;right:0;background:#181818;padding:12px;border-top:1px solid #333;z
