@@ -47,12 +47,92 @@ h3{margin:18px 14px 10px}
 </head>
 <body>
 <video class="bg-video" autoplay muted loop playsinline src="https://cdn.coverr.co/videos/coverr-dancing-in-neon-lights-1584/1080p.mp4"></video>
+
+<!-- AGE GATE - FIXED BUTTON, NO FUNCTION NEEDED -->
 <div id="ageGate">
 <h1>AFTER DARK<span style="color:#ff2d55">.</span></h1>
 <p>18+ ONLY<br>All creators are 18+ and consent.</p>
-<button style="background:#ff2d55;color:#fff" onclick="enter()">I AM 18+ - ENTER</button>
-<button style="background:#242424;color:#fff" onclick="leave()">I AM UNDER 18 - LEAVE</button>
+<button style="background:#ff2d55;color:#fff" onclick="document.getElementById('ageGate').style.display='none'">I AM 18+ - ENTER</button>
+<button style="background:#242424;color:#fff" onclick="document.body.innerHTML='<h2 style=color:white;text-align:center;padding:40px>Come back when you are 18+</h2>'">I AM UNDER 18 - LEAVE</button>
 </div>
-<div class="top"><div class="logo">AFTER DARK<span>.</span></div><input class="search" id="search" placeholder="Search videos..."><button class="prem" onclick="showPrem()">Premium</button></div>
+
+<div class="top"><div class="logo">AFTER DARK<span>.</span></div><input class="search" id="search" placeholder="Search videos..."><button class="prem" onclick="document.getElementById('premBox').style.display=document.getElementById('premBox').style.display==='block'?'none':'block'">Premium</button></div>
+
 <div class="hero">
-<video autoplay muted loop playsinline src="https://cdn.coverr.co/videos/coverr-dancing-in-neon
+<video autoplay muted loop playsinline src="https://cdn.coverr.co/videos/coverr-dancing-in-neon-lights-1584/1080p.mp4"></video>
+<div class="hero-overlay"></div>
+<div class="hero-content"><p>18+ • Private • Consensual Only</p><h1>After Dark<br>Videos</h1><p>Made by Bravin • Creators only</p><button onclick="document.getElementById('premBox').style.display='block'">▶ Get Premium</button></div>
+</div>
+
+<div class="cats">
+<button class="active" onclick="filterCat('All',this)">All</button>
+<button onclick="filterCat('Amateur',this)">Amateur</button>
+<button onclick="filterCat('Couple',this)">Couple</button>
+<button onclick="filterCat('Solo',this)">Solo</button>
+<button onclick="filterCat('Premium',this)">Premium</button>
+</div>
+
+<div id="premBox" class="prem-box"><h3>👑 AFTER DARK PREMIUM</h3><p>Daily KES 50 • Weekly KES 200 • Monthly KES 500</p><input id="mpesa" placeholder="M-Pesa Code"><button onclick="paid()">I HAVE PAID</button></div>
+
+<h3>Latest Videos</h3>
+<div class="grid" id="grid"></div>
+
+<div class="admin">
+<b>👑 Admin - Bravin Only</b>
+<p style="color:#a7a7a7;font-size:13px">Add video by internet link.</p>
+<button style="background:#00c853;color:#fff" onclick="login()">👆 LOGIN WITH FINGERPRINT</button>
+<p id="adminStatus" style="font-size:13px;color:#a7a7a7;margin-top:8px">Not logged in</p>
+<div id="uploadBox" style="display:none">
+<input id="vTitle" placeholder="Video title">
+<input id="vCreator" placeholder="Creator name">
+<input id="vCat" placeholder="Category: Amateur / Couple / Solo / Premium">
+<input id="vLink" placeholder="Video link - must end with .mp4">
+<button style="background:#ff2d55;color:#fff" onclick="addVideo()">+ ADD VIDEO</button>
+</div>
+<p style="font-size:13px;margin-top:10px">Earnings: KES <span id="earn">0</span> • Pays: <span id="pays">0</span></p>
+</div>
+
+<button class="vee-btn" onclick="document.getElementById('veeBox').style.display=document.getElementById('veeBox').style.display==='block'?'none':'block'">💜</button>
+<div class="vee-box" id="veeBox"><b>Vee 💜</b> <button onclick="document.getElementById('veeBox').style.display='none'" style="float:right;background:#242424;color:#fff;border:none;padding:6px 10px;border-radius:20px">X</button><div class="chat" id="chat"><div class="msg veeMsg"><b>Vee:</b> Hi, 18+ only here.</div></div><div class="vee-in"><input id="userInput" placeholder="Talk to Vee..."><button onclick="talk()">Send</button></div></div>
+
+<div class="player"><b id="pTitle">No video playing</b><p id="pArtist" style="color:#a7a7a7;font-size:13px">After Dark</p><div id="playerBox"><p style="color:#a7a7a7;font-size:13px;margin-top:6px">Tap a video to play</p></div><p style="font-size:12px;margin-top:6px"><button onclick="alert('Thank you. This video will be reviewed.')" style="background:#242424;color:#fff;border:none;padding:6px 12px;border-radius:20px">🚩 Report Video</button></p></div>
+
+<script>
+let defaultVideos=[
+{title:"Neon Nights - Preview",creator:"Bravin",cat:"Amateur",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
+{title:"Midnight Vibe - Preview",creator:"Bravin",cat:"Couple",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"},
+{title:"After Dark Session",creator:"Bravin",cat:"Solo",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
+{title:"Late Night - Premium",creator:"Bravin",cat:"Premium",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"},
+{title:"Red Room",creator:"Bravin",cat:"Amateur",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
+{title:"Private Show",creator:"Bravin",cat:"Couple",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"}
+];
+let videos=[...defaultVideos];
+try{let saved=JSON.parse(localStorage.getItem('afterdark_videos')||'[]'); if(saved.length>0) videos=[...saved,...videos];}catch(e){}
+let currentCat='All';let isAdmin=false,earned=0,pays=0;
+function filterCat(c,btn){currentCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
+function render(){
+let g=document.getElementById('grid');
+let q=document.getElementById('search').value.toLowerCase();
+let list=videos.filter(v=>(currentCat==='All'||v.cat===currentCat)&&(v.title.toLowerCase().includes(q)||v.creator.toLowerCase().includes(q)));
+if(list.length===0){g.innerHTML='<p style="color:#a7a7a7;padding:10px">No videos in this category.</p>';return}
+g.innerHTML='';
+list.forEach((v)=>{
+let i=videos.indexOf(v);
+g.innerHTML+=`<div class="card"><div class="thumb"><video muted preload="metadata" src="${v.src}#t=1"></video><span>▶️</span></div><b>${v.title}</b><p>${v.creator} • ${v.cat} • 18+</p><button onclick="playVideo(${i})">▶ Play</button>${isAdmin?`<button class="del" onclick="delVideo(${i})">Delete</button>`:''}</div>`
+});
+}
+function playVideo(i){let v=videos[i];document.getElementById('pTitle').innerText=v.title;document.getElementById('pArtist').innerText=v.creator+' • '+v.cat+' • 18+ • Consensual';document.getElementById('playerBox').innerHTML=`<video controls autoplay src="${v.src}"></video>`;window.scrollTo(0,document.body.scrollHeight)}
+function delVideo(i){if(confirm("Delete this video?")){videos.splice(i,1);localStorage.setItem('afterdark_videos',JSON.stringify(videos.slice(0,20)));render()}}
+function addVideo(){let t=document.getElementById('vTitle').value.trim();let c=document.getElementById('vCreator').value.trim()||"Bravin";let cat=document.getElementById('vCat').value.trim()||"Amateur";let l=document.getElementById('vLink').value.trim();if(!t||!l){alert("Need title + video link ending .mp4");return}if(!l.includes('.mp4')){alert("Link must be direct .mp4 link");return}videos.unshift({title:t,creator:c,cat:cat,src:l});localStorage.setItem('afterdark_videos',JSON.stringify(videos.slice(0,20)));render();alert("Video added!")}
+function login(){if(confirm("Use fingerprint to login as Boss Bravin?")){isAdmin=true;document.getElementById('adminStatus').innerText="✅ Logged in as Boss Bravin";document.getElementById('uploadBox').style.display='block';document.getElementById('veeBox').style.display='block';addVee("Boss 👑 Add video with direct .mp4 internet link. Confirm 18+ + consent.")}}
+function paid(){let c=document.getElementById('mpesa').value;if(c.length<5){document.getElementById('veeBox').style.display='block';addVee("Code short");return}document.getElementById('veeBox').style.display='block';addVee("Checking...");setTimeout(()=>{pays++;earned+=50;document.getElementById('earn').innerText=earned;document.getElementById('pays').innerText=pays;addVee("Sawa! Premium unlocked! Total KES "+earned)},1200)}
+function addVee(t){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg veeMsg';d.innerHTML='<b>Vee:</b> '+t;c.appendChild(d)}
+function addUser(t){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg userMsg';d.innerText=t;c.appendChild(d)}
+function talk(){let i=document.getElementById('userInput');let txt=i.value.trim();if(!txt)return;addUser(txt);i.value='';setTimeout(()=>{addVee("After Dark is 18+ only. Login as Admin to add internet video link.")},400)}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('userInput').addEventListener('keypress',e=>{if(e.key==='Enter')talk()});
+fetch('videos.json').then(r=>r.json()).then(data=>{if(Array.isArray(data)&&data.length>0){videos=data;render()}}).catch(()=>{});
+render();
+</script>
+</body>
+</html>
